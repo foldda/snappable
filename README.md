@@ -78,12 +78,14 @@ These terms describe Snappable's properties and advantages that need to be clari
 
 There are four elements work together in the Snappable architecture:
 
-1. A **Snappable component** contains a focused capability and owns its internal object model.
-2. **Charian (`IRda`)** converts between that internal model and a neutral RDA container at the Snappable connection boundary.
-3. The **Snappable framework** defines the common contract through which the compiled component connects to a runtime.
-4. A **Snappable-compatible runtime** implements that contract, controls component lifecycle and execution, and moves RDA containers through its chosen data-flow structure.
+| Concept in Snappable | Analogy in breadboard |
+|---|---|
+|A **Snappable component** contains a focused capability and owns its internal object model. |An IC or an electric component|
+|**Charian (`IRda`)** converts between that internal model and a neutral RDA container at the Snappable connection boundary. | Components' input and output are carried as electrical signals |
+|The **Snappable framework** defines the common contract through which the compiled component connects to a runtime. | Like a breadboard's pins that any component can be plugged into |
+|A **Snappable-compatible runtime** implements that contract, controls component lifecycle and execution, and moves RDA containers through its chosen data-flow structure. | A breadboard implements the standardized pins and wires components into circuits |
 
-For example, Component A may use `DataModelX`, while Component B uses `DataModelY`. Neither model has to be compiled into the runtime. Each component performs its own model–to-RDA conversion, and the runtime carries the resulting RDA containers without adopting or interpreting either model.
+Just like ICs and components from different companies can be used in making electrical circuits, Snappable components from different vendors, in their compiled binary form, can be directly used in assembling applications. For example, Component A may use `DataModelX`, while Component B uses `DataModelY`. Neither model has to be compiled into the runtime. Each component performs its own model–to-RDA conversion, and the runtime carries the resulting RDA containers without adopting or interpreting either model.
 
 Charian's `IRda` interface provides the model-conversion mechanism:
 

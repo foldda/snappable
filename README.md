@@ -1,15 +1,12 @@
-# Snappable Components — Building Runtime-Portable Software 
+# Building Binary-Portable Software Components
 
 **Build a component once. Compile it once. Host the same compiled component unchanged in different Snappable-compatible runtimes.**
 
 Snappable is an open framework that defines a common contract for building applications from independently developed software components. It standardises the connection between a component and the runtime that hosts it, so the component depends on the vendor-neutral Snappable rather than on one particular application's API or domain-object model.
 
-Different runtimes can offer completely different interfaces, execution models, and data-flow structures while exposing the same Snappable component connection. The **Component Developer Kit** and **SnapFusion** demonstrate this today: a component developed and tested in the Developer Kit can be loaded and used in SnapFusion without recompilation or source-code changes.
+Different runtimes can have completely different data models and internal execution-flow structures while exposing the same interface for dynamically connecting binary Snappable components and flexibly extending a program's features. 
 
-Snappable builds on two other Foldda projects:
-
-- [RDA](https://github.com/foldda/rda) provides the neutral data containers exchanged between components.
-- [Charian](https://github.com/foldda/charian) converts a component's own object model to and from RDA through its `IRda` interface using a pattern called **self-binding**.
+The **Component Developer Kit** and **SnapFusion** demonstrate this today: a component developed and tested in the Developer Kit can be loaded and used in SnapFusion without recompilation or source-code changes.
 
 ## Contents
 
@@ -80,7 +77,7 @@ There are four elements work together in the Snappable architecture:
 
 | Concept in Snappable | Analogy in breadboard |
 |---|---|
-|A **Snappable component** contains a focused capability and owns its internal object model. |An IC or an electric component|
+|A **Snappable component** contains a focused capability and owns its internal object model. |An IC or an electrical component|
 |**Charian (`IRda`)** converts between that internal model and a neutral RDA container at the Snappable connection boundary. | Components' input and output are carried as electrical signals |
 |The **Snappable framework** defines the common contract through which the compiled component connects to a runtime. | Like a breadboard's pins that any component can be plugged into |
 |A **Snappable-compatible runtime** implements that contract, controls component lifecycle and execution, and moves RDA containers through its chosen data-flow structure. | A breadboard implements the standardized pins and wires components into circuits |
@@ -108,7 +105,7 @@ The result is separation on two levels:
 
 Snappable is not merely an architectural proposal. Its API, runtime implementations, and components are functional today.
 
-The following video demonstrates Snappable's central technical value in working software: **compiled Snappable components work in any contract-compatible runtimes, not only on the runtime in which they were originally developed and tested.**
+The following video demonstrates Snappable's central technical value in working software: **Snappable components are binary-portable — they work in any contract-compliant runtime, not only in the runtime they were originally developed and tested in.**
 
 <p align="left">
   <a href="https://www.youtube.com/watch?v=hI04P-XlbHU" target="_blank">
@@ -120,7 +117,7 @@ As in the demo, runtimes using Snappable components can be from different vendor
 
 The **Snappable Developer Kit** is a reference runtime included in this repository. It serves as a component development tool, providing a visual, one-way pipeline where developers can configure, execute, and test Snappable components.
 
-The **SnapFusion**, [a closed-source runtime from Foldda](https://foldda.com/snapfusion/), can use the same component binaries without them being recompiled, rewritten, or adapted to SnapFusion's domain-object model.
+**SnapFusion**, [a closed-source runtime from Foldda](https://foldda.com/snapfusion/), can use the same component binaries without recompiling, rewriting, or adapting them to SnapFusion's domain-object model.
 
 The following demo shows an ETL application can be quickly assembled from pre-built Snappable components, benefiting from their binary compatibility and portability:
 
@@ -175,19 +172,21 @@ Use a Snappable-compatible runtime to combine components into an application tha
 
 Snappable makes components structurally pluggable; the application builder remains responsible for choosing components that can work together correctly.
 
-## SnapFusion
+## Related Technology
 
-**[SnapFusion](https://foldda.com/snapfusion/)** is Foldda's commercial integration/data-processing platform. It provides a visual, hierarchical environment for composing data-processing applications using Snappable components, as well as for real-time monitoring of these applications. [Watch the demos above](#demo-portable-components-across-runtimes) that walk through the process.
+Snappable builds on two other Foldda projects:
 
-<p align="left">
-  <img src="img/Foldda-SnapFusion.jpg" width="700" alt="Foldda SnapFusion's GUI interface allows visual real-time monitoring of the hosted integration pipelines.">
-</p>
+- [RDA](https://github.com/foldda/rda) provides the neutral data containers exchanged between components.
+- [Charian](https://github.com/foldda/charian) converts a component's own object model to and from RDA through its `IRda` interface using a pattern called **self-binding**.
 
-Snappable components from this repo are originally built for SnapFusion. But because they are built on the Snappable API, they can be used in SnapFusion as well as in other Snappable runtimes — in their binary form without recompilation or linking. They are examples of portable, composable, and interchangeable software components across independently developed applications.
+Snappable components from this repo are originally built for **SnapFusion**, [Foldda's commercial integration/data-processing platform](https://foldda.com/snapfusion/). But as they are built on the Snappable API, they are binary-portable and can be used without recompilation or linking in other Snappable runtimes. They are examples of portable, composable, and interchangeable software components across independently developed applications.
 
-While Snappable components can be standardized and shared, applications and runtimes can have different business purposes. For example, the Developer Kit from this repo is a reference runtime and a tool for component development and testing; SnapFusion has a packaged, closed-source layer offering more sophisticated visual control and monitoring, prebuilt solution templates, cut-and-paste deployment, and support — aimed at teams who want the benefits of this component model without building and maintaining the tooling around it themselves. 
 
 ## Get Involved
+
+The Snappable API is designed for making binary-portable software components, meaning they can be developed once and shared across applications and runtimes. Binary-portability also means it is much easier to make changes to the programs and applications.
+
+Teams can benefit from this component model without building and maintaining the tooling of the components, which means cutting costs and boosting productivity.
 
 ### Build and share components
 

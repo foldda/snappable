@@ -1,4 +1,4 @@
-# Snappable — Runtime-Portable Software Components
+# Snappable Components — Building Runtime-Portable Software 
 
 **Build a component once. Compile it once. Host the same compiled component unchanged in different Snappable-compatible runtimes.**
 
@@ -108,9 +108,21 @@ The result is separation on two levels:
 
 Snappable is not merely an architectural proposal. Its API, runtime implementations, and components are functional today.
 
-This demonstrates Snappable's central technical value in working software: **the compiled component depends on the common Snappable contract, not on the runtime in which it was originally developed and tested.**
+The following video demonstrates Snappable's central technical value in working software: **compiled Snappable components work in any contract-compatible runtimes, not only on the runtime in which they were originally developed and tested.**
 
-The following demonstration shows an ETL application being assembled from pre-built Snappable components:
+<p align="left">
+  <a href="https://www.youtube.com/watch?v=hI04P-XlbHU" target="_blank">
+    <img src="https://img.youtube.com/vi/hI04P-XlbHU/maxresdefault.jpg" alt="Watch Snappable components being used without change across runtimes" width="600">
+  </a>
+</p>
+
+As in the demo, runtimes using Snappable components can be from different vendors and can have different forms - 
+
+The **Snappable Developer Kit** is a reference runtime included in this repository. It serves as a component development tool, providing a visual, one-way pipeline where developers can configure, execute, and test Snappable components.
+
+The **SnapFusion**, [a closed-source runtime from Foldda](https://foldda.com/snapfusion/), can use the same component binaries without them being recompiled, rewritten, or adapted to SnapFusion's domain-object model.
+
+The following demo shows an ETL application can be quickly assembled from pre-built Snappable components, benefiting from their binary compatibility and portability:
 
 <p align="left">
   <a href="https://www.youtube.com/watch?v=l0DjAjVoESo" target="_blank">
@@ -118,21 +130,13 @@ The following demonstration shows an ETL application being assembled from pre-bu
   </a>
 </p>
 
-The second demonstration shows components being configured individually, collaborating through the runtime, and being swapped when another component fulfils a compatible role:
+The next demo shows Snappable components' flexibility: they can be configured individually, collaborate through the runtime, and be swapped when another component fulfils a compatible role:
 
 <p align="left">
   <a href="https://www.youtube.com/watch?v=etm8vNLH4po" target="_blank">
     <img src="https://img.youtube.com/vi/etm8vNLH4po/maxresdefault.jpg" alt="Watch Snappable components being configured and interchanged" width="600">
   </a>
 </p>
-
-The **Snappable Developer Kit** included in this repository is a reference runtime, doubled as a component development tool. It provides a visual one-direction pipeline in which developers can configure, execute, and test Snappable components.
-
-<p align="left">
-  <img src="img/Snappable_Developer_Kit.png" width="800" alt="Snappable Developer Kit allows visually testing developed Snappable components.">
-</p>
-
-The same compiled component binary from the Developer Kit can be loaded and used unchanged in [SnapFusion](https://foldda.com/snapfusion/). The component does not need to be recompiled, rewritten, or adapted to SnapFusion's domain-object model.
 
 ## Who Snappable Is For
 

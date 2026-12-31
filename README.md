@@ -12,8 +12,8 @@ The **Developer Kit** and **SnapFusion** demonstrate this capability today: a co
 
 - [The Problem](#the-problem)
 - [The Breadboard Analogy](#the-breadboard-analogy)
-- [Portability, Data-compatibility, and Interchangeability](#portability-data-compatibility-and-interchangeability)
 - [How Snappable Works](#how-snappable-works)
+- [Portability, Data-compatibility, and Interchangeability](#portability-data-compatibility-and-interchangeability)
 - [Demo: Portable Components Across Runtimes](#demo-portable-components-across-runtimes)
 - [Who Snappable Is For](#who-snappable-is-for)
 - [Related Technology](#related-technology)
@@ -38,52 +38,26 @@ Snappable takes its central analogy from the electronic breadboard, a platform f
 
 A physical breadboard provides standard connection points, and builders can wire compatible components into many different circuits without redesigning them.
 
-Snappable applies the same separation to software:
-
-| Breadboard concept | Snappable equivalent |
-|---|---|
-| Electronic component | Compiled Snappable component |
-| Standard connection points | Snappable component–runtime contract |
-| Electrical signals | RDA containers |
-| Component's internal circuitry | Component's internal object model |
-| Signal conversion at a component boundary | Charian `IRda` conversion |
-| Wired breadboard | Snappable-compatible runtime |
-| Completed circuit | Component-based application |
-
-The Snappable framework defines the standard component connections. A runtime implements a particular wiring arrangement by loading, configuring, connecting, and executing components.
-
-Just as a breadboard does not determine whether an electronic circuit is functionally correct, Snappable does not guarantee that connected software components are functionally compatible. Developers must still select suitable components and design the application.
-
-## Portability, Data-compatibility, and Interchangeability
-
-These terms describe distinct aspects of the Snappable component model and clarify what the framework provides versus what depends on individual components.
-
-| Term | Meaning in Snappable | Provided by Snappable? |
-|---|---|---|
-| **Portable** | The same compiled component can run unchanged in different compatible runtimes. | Yes — a core purpose |
-| **Data-compatible** | Connected components understand compatible data representations and meanings. | Depends on their data contracts |
-| **Functionally interchangeable** | One component can replace another in the same application role without disrupting the application. | Only when their functional and data contracts are compatible |
-
-**An important distinction:** Snappable standardises how components connect to runtimes; it does not make arbitrary components functionally equivalent or interchangeable.
-
-Components that understand compatible RDA representations can exchange data directly; where their representations differ, a mapping or transformation component can be used to bridge the gap. Interchangeability requires more than data exchange: one component can replace another without changing the surrounding components or data flow only when their functional and data contracts are compatible.
+Snappable applies the same separation to software.
 
 ## How Snappable Works
 
 Four elements work together in the Snappable architecture:
 
-- A **Snappable component** contains a focused capability and owns its internal object model.
-- **Charian (`IRda`)** converts between the component's internal object model and a neutral RDA container at the component boundary.
-- The **Snappable framework** defines the common contract through which compiled components connect to a runtime.
-- A **Snappable-compatible runtime** implements the contract, manages component lifecycle and execution, and transports RDA containers through its chosen data-flow structure.
+- "Component": A **Snappable component** contains a focused capability and owns its internal object model. A compiled Snappable component is equivalent to an electronic component on a breadboard.
+- "Signal conversion": **Charian (`IRda`)** converts between the component's internal object model and a neutral RDA container at the component boundary. In the analogy, this is the signal conversion at a component's boundary, and the RDA containers are the electrical signals.
+- "Pinhole definition": The **Snappable framework** defines the common contract through which compiled components connect to a runtime. It defines the "pinholes" components can be plugged into on a breadboard.
+- "Breadboard and circuit wiring": A **Snappable-compatible runtime** implements the contract, manages component lifecycle and execution, and transports RDA containers through its chosen data-flow structure. In the analogy, it wires the components on the breadboard together.
 
 <p align="left">
   <img src="img/snappable_breadboard_diagram_2.png" width="700" alt="Two components connecting through the Snappable framework to a runtime that exchanges RDA data">
 </p>
 
-As the diagram shows, the Snappable framework provides a contractual separation between components and runtimes. Independently developed components, potentially from different vendors, can work together in an application without requiring the runtime to adopt their internal object models.
+Essentially, the Snappable framework defines the standard component connections. A runtime implements a particular wiring arrangement by loading, configuring, connecting, and executing components. Together, the connected components form the completed circuit: a Snappable application.
 
-For example, Component A may use `DataModelX`, while Component B uses `DataModelY`. Each component handles its own conversion between its internal model and RDA. The runtime transports the resulting RDA containers without needing to reference or interpret either component's domain classes.
+Each component handles its own conversion between its internal model and RDA, so the runtime can transport RDA containers without referencing or interpreting any component's domain classes. This allows independently developed components, potentially from different vendors, to work together in an application.
+
+For example, as the diagram shows, Component A may use `DataModelX` while Component B uses `DataModelY`, yet both can communicate through a vendor-neutral RDA container, provided their data contracts are compatible.
 
 Charian's `IRda` interface provides the model-conversion mechanism:
 
@@ -97,16 +71,28 @@ public interface IRda
 
 `ToRda()` converts an object's state into an RDA container. `FromRda()` reconstructs the object's state from an incoming container and reports an error when required values cannot be matched.
 
-This approach is known as **self-binding**: an object resolves its own fields from the incoming RDA representation at runtime, rather than relying on a compiled schema shared with the host runtime.
-
-This provides two levels of separation:
+Through `IRda`, an object implements **self-binding**: it resolves its own fields from the incoming RDA representation at runtime, rather than relying on a compiled schema shared with the host runtime. This provides two levels of separation:
 
 - **Runtime separation:** Components target the Snappable contract rather than a particular runtime implementation.
 - **Data-model separation:** Components can maintain different internal object models while exchanging data through neutral RDA containers.
 
 Schema independence does not eliminate the need for compatible data contracts. Components must still agree on the field meanings and representations required for successful communication.
 
-Snappable standardises the component–runtime connection. Self-binding also lets components and runtimes tolerate some differences in data structure without recompilation, e.g. through versioning in the data structure. Binary portability and interchangeability still depend on compatible Snappable contracts, platform targets, processor architectures and dependencies.
+Snappable standardises the component–runtime connection. Self-binding also lets components and runtimes tolerate some differences in data structure without recompilation, for example through data versioning. Binary portability still depends on compatible Snappable contracts, platform targets, processor architectures and dependencies; interchangeability also requires compatible functional and data contracts.
+
+## Portability, Data-compatibility, and Interchangeability
+
+These terms describe distinct aspects of the Snappable component model and clarify what the framework provides versus what depends on individual components.
+
+| Term | Meaning in Snappable | Provided by Snappable? |
+|---|---|---|
+| **Portable** | The same compiled component can run unchanged in different compatible runtimes. | Yes — a core purpose |
+| **Data-compatible** | Connected components understand compatible data representations and meanings. | Depends on their data contracts |
+| **Functionally interchangeable** | One component can replace another in the same application role without disrupting the application. | Only when their functional and data contracts are compatible |
+
+**An important distinction:** Snappable standardises how components connect to runtimes; it does not make arbitrary components functionally equivalent or interchangeable. A breadboard does not determine whether a circuit works correctly; likewise, developers must still select suitable components and design the application.
+
+Components that understand compatible RDA representations can exchange data directly; where their representations differ, a mapping or transformation component can be used to bridge the gap. Interchangeability requires more than data exchange: one component can replace another without changing the surrounding components or data flow only when their functional and data contracts are compatible.
 
 ## Demo: Portable Components Across Runtimes
 

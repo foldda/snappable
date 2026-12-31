@@ -77,13 +77,11 @@ Four elements work together in the Snappable architecture:
 - The **Snappable framework** defines the common contract through which compiled components connect to a runtime.
 - A **Snappable-compatible runtime** implements the contract, manages component lifecycle and execution, and transports RDA containers through its chosen data-flow structure.
 
-The diagram shows these four elements:
-
 <p align="left">
   <img src="img/snappable_breadboard_diagram_2.png" width="700" alt="Two components connecting through the Snappable framework to a runtime that exchanges RDA data">
 </p>
 
-This contractual separation allows developers to assemble independently developed components, potentially from different vendors, into applications without requiring the runtime to adopt their internal object models.
+As the diagram shows, the Snappable framework provides a contractual separation between components and runtimes. Independently developed components, potentially from different vendors, can work together in an application without requiring the runtime to adopt their internal object models.
 
 For example, Component A may use `DataModelX`, while Component B uses `DataModelY`. Each component handles its own conversion between its internal model and RDA. The runtime transports the resulting RDA containers without needing to reference or interpret either component's domain classes.
 
@@ -114,7 +112,7 @@ Snappable standardises the component–runtime connection. Self-binding also let
 
 Snappable is not merely an architectural proposal. Its API, runtime implementations, and components are functional today.
 
-The following video demonstrates Snappable's central technical capability in practice: **the same compiled component can be used in different contract-compliant runtimes, not only in the runtime where it was originally developed and tested.**
+The [following video](https://www.youtube.com/watch?v=hI04P-XlbHU) demonstrates Snappable's central technical capability in practice: **the same compiled component can be used in different contract-compliant runtimes, not only in the runtime where it was originally developed and tested.**
 
 <p align="left">
   <a href="https://www.youtube.com/watch?v=hI04P-XlbHU" target="_blank">
@@ -128,7 +126,7 @@ The **Developer Kit** is a reference runtime included in this repository. It ser
 
 **SnapFusion**, [a closed-source runtime from Foldda](https://foldda.com/snapfusion/), demonstrates how the same component binaries can be used in a different runtime without recompilation, source-code changes, or adaptation to SnapFusion's internal domain-object model.
 
-The following demo demonstrates how an ETL application can be assembled from pre-built Snappable components, illustrating component reuse and binary portability:
+The [following demo](https://www.youtube.com/watch?v=l0DjAjVoESo) shows how an ETL application can be assembled from pre-built Snappable components, illustrating component reuse and binary portability:
 
 <p align="left">
   <a href="https://www.youtube.com/watch?v=l0DjAjVoESo" target="_blank">
@@ -136,7 +134,7 @@ The following demo demonstrates how an ETL application can be assembled from pre
   </a>
 </p>
 
-The next demo demonstrates component configuration and collaboration, including how a component can be replaced by another that fulfils the same functional and data contracts:
+The [next demo](https://www.youtube.com/watch?v=etm8vNLH4po) shows component configuration and collaboration, including how a component can be replaced by another that fulfils the same functional and data contracts:
 
 <p align="left">
   <a href="https://www.youtube.com/watch?v=etm8vNLH4po" target="_blank">

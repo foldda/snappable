@@ -45,15 +45,14 @@ Snappable applies the same separation to software.
 Four elements work together in the Snappable architecture, following the breadboard analogy:
 
 - "Component": A **Snappable component** contains a focused capability and owns its internal object model. A compiled Snappable component is equivalent to an electronic component on a breadboard.
-- "Electrical signal": **Charian (`IRda`)** converts between the component's internal object model and a neutral RDA container at the component boundary. In the analogy, this is the signal conversion at a component's boundary, and the RDA containers are the electrical signals.
-- "Pinhole": The **Snappable framework** defines the common contract through which compiled components connect to a runtime. It defines the "pinholes" components can be plugged into on a breadboard.
+- "Pinhole" and "Electrical signal": The **Snappable API** defines the common contract through which compiled components connect to a runtime. It defines the "pinholes" components can be plugged into on a breadboard. **Charian (`IRda`)** converts between the component's internal object model and a neutral RDA container at the component boundary. In the analogy, this is the signal conversion at a component's boundary, and the RDA containers are the electrical signals.
 - "Breadboard and circuit wiring": A **Snappable-compatible runtime** implements the contract, manages component lifecycle and execution, and transports RDA containers through its chosen data-flow structure. In the analogy, it wires the components on the breadboard together.
 
 <p align="left">
   <img src="img/snappable_breadboard_diagram_2.png" width="700" alt="Two components connecting through the Snappable framework to a runtime that exchanges RDA data">
 </p>
 
-Essentially, the Snappable framework defines the four elements upon which components can be built. A runtime must implement compatible interfaces ("pinholes") for connecting the components, and implement a particular wiring arrangement for loading, configuring, connecting, and executing components. Together, the connected components form the completed circuit: a Snappable application.
+Essentially, the Snappable framework defines the above four elements for implementing components and runtimes. A runtime can also implement a particular wiring arrangement for loading, configuring, connecting, and executing components. Together, the connected components form the completed circuit: a Snappable application.
 
 Each component handles its own conversion between its internal model and RDA, so the runtime can transport RDA containers without referencing or interpreting any component's domain classes. This allows independently developed components, potentially from different vendors, to work together in an application.
 

@@ -6,7 +6,7 @@ Snappable is an open-source framework that defines a common contract for buildin
 
 Different runtimes can have different internal data models, execution flows, and application architectures while supporting the same contract for loading, connecting, and executing compiled Snappable components.
 
-The **Component Developer Kit** and **SnapFusion** demonstrate this capability today: a component developed and tested in the Developer Kit can be loaded and used in SnapFusion without recompilation or source-code changes.
+The **Developer Kit** and **SnapFusion** demonstrate this capability today: a component developed and tested in the Developer Kit can be loaded and used in SnapFusion without recompilation or source-code changes.
 
 ## Contents
 
@@ -36,7 +36,7 @@ Snappable takes its central analogy from the electronic breadboard, a platform f
   <img src="img/breadboard.png" width="350" alt="Electronic components connected on a physical breadboard">
 </p>
 
-A physical breadboard provides standard connection points into which compatible electronic components can be plugged. Different breadboards may connect those points into different circuits, but compatible components do not need to be redesigned for each breadboard.
+A physical breadboard provides standard connection points, and builders can wire compatible components into many different circuits without redesigning them.
 
 Snappable applies the same separation to software:
 
@@ -66,24 +66,24 @@ These terms describe distinct aspects of the Snappable component model and clari
 
 **An important distinction:** Snappable standardises how components connect to runtimes; it does not make arbitrary components functionally equivalent or interchangeable.
 
-Data-compatibility between components is still a requirement for an application. That is, components that understand compatible RDA representations can exchange data directly. Where their representations differ, an application may require a mapping or transformation component. Where two components fulfil compatible functional and data contracts, one may be substituted for the other without requiring changes to the surrounding application.
+Components that understand compatible RDA representations can exchange data directly; where their representations differ, a mapping or transformation component can be used to bridge the gap. Interchangeability requires more than data exchange: one component can replace another without changing the surrounding components or data flow only when their functional and data contracts are compatible.
 
 ## How Snappable Works
 
 Four elements work together in the Snappable architecture:
 
+- A **Snappable component** contains a focused capability and owns its internal object model.
+- **Charian (`IRda`)** converts between the component's internal object model and a neutral RDA container at the component boundary.
+- The **Snappable framework** defines the common contract through which compiled components connect to a runtime.
+- A **Snappable-compatible runtime** implements the contract, manages component lifecycle and execution, and transports RDA containers through its chosen data-flow structure.
+
+The diagram shows these four elements:
+
 <p align="left">
   <img src="img/snappable_breadboard_diagram_2.png" width="700" alt="Two components connecting through the Snappable framework to a runtime that exchanges RDA data">
 </p>
 
-As in the diagram: 
-
-- **Snappable component** contains a focused capability and owns its internal object model.
-- **Charian (`IRda`)** converts between the component's internal object model and a neutral RDA container at the component boundary.
-- **Snappable framework** defines the common contract through which compiled components connect to a runtime.
-- **Snappable-compatible runtime** implements the contract, manages component lifecycle and execution, and transports RDA containers through its chosen data-flow structure.
-
-The separation from the Snappable framework allows assembling independently developed components, potentially from different vendors, into applications without requiring the runtime to adopt their internal object models.
+This contractual separation allows developers to assemble independently developed components, potentially from different vendors, into applications without requiring the runtime to adopt their internal object models.
 
 For example, Component A may use `DataModelX`, while Component B uses `DataModelY`. Each component handles its own conversion between its internal model and RDA. The runtime transports the resulting RDA containers without needing to reference or interpret either component's domain classes.
 
@@ -108,7 +108,7 @@ This provides two levels of separation:
 
 Schema independence does not eliminate the need for compatible data contracts. Components must still agree on the field meanings and representations required for successful communication.
 
-Snappable standardises the component–runtime connection; it also allows (via self-binding) a component and its runtime to implement dynamic logic that targets compatible framework and platform versions, processor architectures, dependencies, and Snappable contracts. It means it's feasible to achieve binary component portability and exchangeability even across versions and platforms. 
+Snappable standardises the component–runtime connection. Self-binding also lets components and runtimes tolerate some differences in data structure without recompilation, e.g. through versioning in the data structure. Binary portability and interchangeability still depend on compatible Snappable contracts, platform targets, processor architectures and dependencies.
 
 ## Demo: Portable Components Across Runtimes
 
@@ -122,9 +122,9 @@ The following video demonstrates Snappable's central technical capability in pra
   </a>
 </p>
 
-Snappable-compatible runtimes can be developed independently by different vendors and can have very different architectures, interfaces, and execution models.
+Snappable-compatible runtimes are designed so that they can be developed independently by different vendors and can have very different architectures, interfaces, and execution models.
 
-The **Snappable Developer Kit** is a reference runtime included in this repository. It serves as a component development tool, providing a visual, one-way pipeline where developers can configure, execute, and test Snappable components.
+The **Developer Kit** is a reference runtime included in this repository. It serves as a component development tool, providing a visual, one-way pipeline where developers can configure, execute, and test Snappable components.
 
 **SnapFusion**, [a closed-source runtime from Foldda](https://foldda.com/snapfusion/), demonstrates how the same component binaries can be used in a different runtime without recompilation, source-code changes, or adaptation to SnapFusion's internal domain-object model.
 
@@ -152,9 +152,9 @@ Snappable serves three related audiences: **component developers** create portab
 
 Build focused software capabilities without tying them to one host application's domain model or proprietary plugin API.
 
-- **Reach multiple runtimes:** Compile a component once and deploy the same binary unchanged to SnapFusion or another compatible runtime.
+- **Reach multiple runtimes:** Deploy one component to SnapFusion or another compatible runtime.
 - **Preserve implementation independence:** Keep the component's logic and internal object model separate from runtime-specific classes.
-- **Simplify development:** Build and test in the lightweight Component Developer Kit before using the component in a larger runtime.
+- **Simplify development:** Build and test in the lightweight Developer Kit before using the component in a larger runtime.
 - **Increase reuse:** Maintain one portable component instead of separate integrations for each compatible host.
 
 See **[Building a Snappable Component](docs/Building-Components.md)** for the complete pattern, worked examples, and links to example components in this repository.
@@ -163,12 +163,12 @@ See **[Building a Snappable Component](docs/Building-Components.md)** for the co
 
 Create a specialised environment for hosting and composing portable components while exposing the same standard Snappable connection.
 
-- **Reuse portable components:** Host compatible compiled components without requiring runtime-specific versions or recompilation.
+- **Reuse portable components:** Host compatible components without needing runtime-specific versions.
 - **Differentiate the runtime:** Provide a distinctive user interface, topology, or execution model while retaining component compatibility.
 - **Avoid domain-model coupling:** Transport RDA containers without adopting or interpreting each component's internal object model.
 - **Support varied applications:** Implement anything from a single embedded component to a linear pipeline or visual hierarchy.
 
-See **[Implementing the Snappable Runtime API](docs/Implementing-the-Runtime-API.md)** for runtime-hosting guidance and the Component Developer Kit reference implementation.
+See **[Implementing the Snappable Runtime API](docs/Implementing-the-Runtime-API.md)** for runtime-hosting guidance and the Developer Kit reference implementation.
 
 ### Application builders
 
@@ -179,7 +179,7 @@ Use a Snappable-compatible runtime to combine components into an application tha
 - **Adapt the circuit:** Add mappings where data representations differ, or replace a component when another fulfils compatible functional and data contracts.
 - **Focus on the outcome:** Concentrate on workflow design and validation while the runtime handles hosting, lifecycle, and data transport.
 
-Snappable makes components structurally connect to a compatible application; the application builder remains responsible for choosing components that can work together correctly.
+Snappable ensures that components can connect structurally; the application builder remains responsible for choosing components that can work together correctly.
 
 ## Related Technology
 
@@ -188,7 +188,7 @@ Snappable builds on two other Foldda projects:
 - [RDA](https://github.com/foldda/rda) provides the neutral data containers exchanged between components.
 - [Charian](https://github.com/foldda/charian) converts a component's internal object model to and from RDA through its `IRda` interface, using a pattern called **self-binding**.
 
-Components in this repository were originally developed for **SnapFusion**, [Foldda's commercial integration and data-processing platform](https://foldda.com/snapfusion/). However, because they implement the Snappable API, their compiled binaries can also be used in other compatible runtimes without recompilation or runtime-specific integration.
+Components in this repository were originally developed for **SnapFusion**, [Foldda's commercial integration and data-processing platform](https://foldda.com/snapfusion/). Because they implement the Snappable API, they can also be used in other compatible runtimes.
 
 Together, these projects demonstrate how independently developed components can be made portable across different applications and runtimes, while allowing functional interchangeability wherever their contracts are compatible.
 

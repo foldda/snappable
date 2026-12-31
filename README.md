@@ -18,7 +18,7 @@ The **Component Developer Kit** and **SnapFusion** demonstrate this today: a com
   - [Component developers](#component-developers)
   - [Runtime developers](#runtime-developers)
   - [Application builders](#application-builders)
-- [SnapFusion](#snapfusion)
+- [Related Technology](#related-technology)
 - [Get Involved](#get-involved)
 - [Contact](#contact)
 
